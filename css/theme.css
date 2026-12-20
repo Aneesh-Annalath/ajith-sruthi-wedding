@@ -1,0 +1,74 @@
+/* ==========================================================================
+   AJITH & SRUTHI — THEME TOKENS
+   Values are mirrored as fallbacks here and dynamically synchronized from
+   config.js (`window.WEDDING_CONFIG.theme`) on page initialization.
+   ========================================================================== */
+
+:root {
+  /* Core Palette — Deep Crimson, Warm Ivory, Metallic Antique Gold */
+  --crimson-deep: #36050b;
+  --crimson: #5e0a14;
+  --crimson-rich: #7a111d;
+  --crimson-soft: #93202d;
+
+  --ivory: #faf3e6;
+  --ivory-warm: #f4e8d1;
+  --ivory-cream: #fffbf2;
+
+  --gold-light: #f3d998;
+  --gold: #c99a3b;
+  --gold-antique: #a67c2e;
+  --gold-dark: #7b581a;
+
+  --ink-dark: #2f1914;
+  --ink-muted: #68473d;
+
+  /* Derived Metallic Gradients */
+  --grad-gold: linear-gradient(
+    135deg,
+    #8c6220 0%,
+    #d4aa4d 24%,
+    #f7e2a8 48%,
+    #c99a3b 72%,
+    #7b581a 100%
+  );
+  --grad-gold-soft: linear-gradient(
+    135deg,
+    rgba(243, 217, 152, 0.92),
+    rgba(201, 154, 59, 0.95) 55%,
+    rgba(166, 124, 46, 0.95)
+  );
+  --grad-crimson: radial-gradient(
+    ellipse at 50% 25%,
+    #7e1220 0%,
+    #5e0a14 48%,
+    #36050b 100%
+  );
+  --grad-ivory: radial-gradient(
+    circle at 50% 20%,
+    #fffdf7 0%,
+    #faf3e6 58%,
+    #efe1c6 100%
+  );
+
+  /* Typography */
+  --font-calligraphy: "Great Vibes", "Pinyon Script", "Snell Roundhand", "Zapfino", cursive;
+  --font-display: "Cinzel Decorative", "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-body: "Lora", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Shadows & Radii */
+  --shadow-card: 0 22px 55px rgba(24, 2, 5, 0.32), 0 4px 14px rgba(24, 2, 5, 0.18);
+  --shadow-ivory-card: 0 24px 60px rgba(47, 25, 20, 0.14), 0 6px 18px rgba(47, 25, 20, 0.08);
+  --shadow-gold: 0 0 28px rgba(243, 217, 152, 0.28);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+
+  /* Spacing */
+  --section-pad-y: clamp(4.2rem, 9vw, 6.8rem);
+  --section-pad-x: clamp(1.1rem, 4.5vw, 2.5rem);
+  --container-max: 72rem;
+  --reading-max: 38rem;
+}

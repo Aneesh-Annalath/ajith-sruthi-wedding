@@ -1,0 +1,545 @@
+/* ==========================================================================
+   AJITH & SRUTHI — RICH CINEMATIC KERALA WEDDING VISUALS LAYER
+   Scroll progress silk thread, mandalas, temple bells, glowing Nilavilakku
+   lamps, jasmine/mango-leaf thoranam, scalloped borders, editorial polaroid
+   strip, ceremonial timeline, and interactive flower-shower blessings panel.
+   ========================================================================== */
+
+/* 1. Golden Silk Scroll Progress Bar */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 95;
+  pointer-events: none;
+  background: rgba(54, 5, 11, 0.28);
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #9c6f1f 0%, #f5d97e 52%, #fff3c9 76%, #cfa034 100%);
+  box-shadow: 0 0 10px rgba(245, 217, 126, 0.72);
+  transition: width 0.08s linear;
+}
+
+/* 2. Rotating Sacred Temple Mandala Watermark */
+.mandala-backdrop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(460px, 118vw);
+  height: min(460px, 118vw);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.48;
+  animation: mandalaSlowSpin 56s linear infinite;
+}
+
+.hero-mandala {
+  width: min(560px, 115vw);
+  height: min(560px, 115vw);
+  top: 230px;
+  opacity: 0.42;
+}
+
+.opening-mandala {
+  width: min(360px, 92vw);
+  height: min(360px, 92vw);
+  top: 38%;
+  opacity: 0.46;
+}
+
+@keyframes mandalaSlowSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* 3. Hanging Brass Temple Bells */
+.hanging-bell {
+  position: absolute;
+  top: -8px;
+  width: clamp(34px, 6.2vw, 56px);
+  pointer-events: none;
+  z-index: 5;
+  transform-origin: top center;
+  opacity: 0.9;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.42));
+}
+
+.hanging-bell-left {
+  left: clamp(0.45rem, 3.8vw, 3.2rem);
+  animation: bellSwayLeft 5.8s ease-in-out infinite;
+}
+
+.hanging-bell-right {
+  right: clamp(0.45rem, 3.8vw, 3.2rem);
+  animation: bellSwayRight 6.4s ease-in-out infinite;
+}
+
+@keyframes bellSwayLeft {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.6deg); }
+}
+
+@keyframes bellSwayRight {
+  0%, 100% { transform: rotate(2.4deg); }
+  50% { transform: rotate(-2.4deg); }
+}
+
+/* 4. Traditional Jasmine & Mango-Leaf Thoranam Garland */
+.thoranam-banner {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: clamp(40px, 7.5vw, 66px);
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.32));
+}
+
+.thoranam-banner svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 5. Glowing Dual Brass Nilavilakku Lamps */
+.lamp-pair {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(1rem, 6vw, 4.5rem);
+  margin: 1.5rem auto 0.2rem;
+}
+
+.nilavilakku-unit {
+  width: clamp(50px, 11vw, 74px);
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4));
+}
+
+.nilavilakku-unit svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lamp-flame {
+  transform-origin: 45px 38px;
+  animation: flameFlicker 1.9s ease-in-out infinite alternate;
+}
+
+.lamp-flame-side {
+  animation: flameSideFlicker 2.3s ease-in-out infinite alternate;
+}
+
+.lamp-halo {
+  animation: haloBreath 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes flameFlicker {
+  0% { transform: scaleY(0.95) rotate(-1.5deg); opacity: 0.9; }
+  50% { transform: scaleY(1.06) rotate(1.5deg); opacity: 1; }
+  100% { transform: scaleY(0.98) rotate(-0.8deg); opacity: 0.94; }
+}
+
+@keyframes flameSideFlicker {
+  0% { opacity: 0.78; }
+  100% { opacity: 1; }
+}
+
+@keyframes haloBreath {
+  0% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+/* Compact lamps flanking section title on ivory/crimson cards */
+.lamp-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.6rem, 3vw, 1.4rem);
+}
+
+.lamp-title-row .nilavilakku-unit {
+  width: clamp(34px, 7vw, 46px);
+}
+
+/* 6. Soft Ambient Golden Bokeh Lantern Orbs */
+.lantern-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 224, 146, 0.16) 0%, rgba(207, 160, 52, 0.05) 45%, transparent 72%);
+  filter: blur(2px);
+  z-index: 0;
+  animation: orbDrift 11s ease-in-out infinite alternate;
+}
+
+.lantern-orb-a {
+  width: 240px;
+  height: 240px;
+  top: 12%;
+  left: -60px;
+}
+
+.lantern-orb-b {
+  width: 300px;
+  height: 300px;
+  bottom: 10%;
+  right: -80px;
+  animation-delay: -4s;
+}
+
+@keyframes orbDrift {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-22px) scale(1.08); }
+}
+
+/* 7. Scalloped Gold Temple-Arch Section Divider */
+.temple-scallop {
+  height: 16px;
+  width: 100%;
+  position: relative;
+  z-index: 5;
+  background:
+    radial-gradient(circle at 16px 0, #f5d97e 0 11px, #9b6a18 11px 13px, transparent 13px) repeat-x,
+    linear-gradient(90deg, #6e4810 0%, #e5be5f 25%, #fff0c2 50%, #cfa034 75%, #6e4810 100%);
+  background-size: 32px 16px, 100% 4px;
+  background-position: 0 0, 0 0;
+  box-shadow: 0 3px 12px rgba(42, 4, 10, 0.3);
+}
+
+/* 8. Animated Specular Gold Border Trace on Opening & Hero Frame */
+.gold-glow-border {
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(245, 217, 126, 0.42),
+    0 0 42px rgba(245, 217, 126, 0.14),
+    inset 0 0 70px rgba(245, 217, 126, 0.08);
+}
+
+/* 9. Floating Editorial Polaroid / Heirloom Memory Strip */
+.memory-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.65rem, 2.2vw, 1.35rem);
+  max-width: 56rem;
+  margin: 2.8rem auto 0;
+}
+
+.memory-polaroid {
+  position: relative;
+  padding: 8px 8px 26px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f3e4c7 100%);
+  border-radius: 10px;
+  border: 1px solid rgba(166, 124, 46, 0.55);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.36);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  text-decoration: none;
+}
+
+.memory-polaroid::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 12px;
+  border-radius: 2px;
+  background: rgba(245, 217, 126, 0.62);
+  border: 1px solid rgba(123, 88, 26, 0.3);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.memory-polaroid:nth-child(1) { transform: rotate(-2.5deg); }
+.memory-polaroid:nth-child(2) { transform: translateY(-8px) rotate(1deg); }
+.memory-polaroid:nth-child(3) { transform: rotate(2.6deg); }
+
+.memory-polaroid:hover {
+  transform: translateY(-10px) rotate(0deg) scale(1.03);
+  z-index: 4;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.48), 0 0 24px rgba(245, 217, 126, 0.25);
+}
+
+.memory-polaroid img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 16%;
+  border-radius: 5px;
+  display: block;
+}
+
+.memory-polaroid-label {
+  display: block;
+  margin-top: 8px;
+  text-align: center;
+  font-family: var(--font-calligraphy);
+  font-size: clamp(0.95rem, 2.8vw, 1.25rem);
+  color: var(--crimson);
+  line-height: 1.1;
+}
+
+/* 10. Visual Ceremonial Day Timeline */
+.timeline-wrap {
+  position: relative;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0.5rem 0;
+}
+
+.timeline-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--gold) 12%,
+    var(--gold-light) 50%,
+    var(--gold) 88%,
+    transparent 100%
+  );
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.7rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-node {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #7c1018, #47050a);
+  color: var(--gold-light);
+  border: 1.5px solid var(--gold-light);
+  box-shadow: 0 0 0 5px rgba(207, 160, 52, 0.14), 0 8px 20px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+.timeline-node svg {
+  width: 22px;
+  height: 22px;
+}
+
+.timeline-card {
+  padding: 1.15rem 1.3rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, rgba(255, 253, 248, 0.98), rgba(245, 232, 206, 0.92));
+  border: 1px solid rgba(166, 124, 46, 0.45);
+  box-shadow: 0 12px 26px rgba(47, 25, 20, 0.1);
+}
+
+.section-crimson .timeline-card {
+  background: linear-gradient(160deg, rgba(102, 14, 22, 0.85), rgba(58, 6, 11, 0.92));
+  color: var(--ivory);
+  border-color: rgba(245, 217, 126, 0.45);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.34);
+}
+
+.timeline-time {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: rgba(114, 13, 20, 0.1);
+  color: var(--crimson);
+  margin-bottom: 0.42rem;
+}
+
+.section-crimson .timeline-time {
+  background: rgba(245, 217, 126, 0.14);
+  color: var(--gold-light);
+}
+
+.timeline-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 3.2vw, 1.28rem);
+  margin: 0 0 0.22rem;
+  color: var(--crimson);
+}
+
+.section-crimson .timeline-title {
+  color: var(--gold-light);
+}
+
+.timeline-desc {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.88;
+}
+
+@media (min-width: 720px) {
+  .timeline-spine {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr 56px 1fr;
+    align-items: center;
+  }
+
+  .timeline-item .timeline-node {
+    grid-column: 2;
+    margin: 0 auto;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-card {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .timeline-item:nth-child(even) .timeline-card {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: left;
+  }
+}
+
+/* 11. Interactive Atmosphere & Lamp Feature Card */
+.atmosphere-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 58rem;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.atmosphere-photo {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  border: 1px solid rgba(245, 217, 126, 0.55);
+  background: rgba(245, 217, 126, 0.12);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.36);
+}
+
+.atmosphere-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: calc(var(--radius-lg) - 8px);
+}
+
+.atmosphere-panel {
+  text-align: center;
+  padding: clamp(1.5rem, 4vw, 2.2rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(108, 16, 24, 0.72), rgba(54, 5, 11, 0.84));
+  border: 1px solid rgba(245, 217, 126, 0.42);
+  color: var(--ivory);
+}
+
+.atmosphere-badge {
+  display: inline-block;
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 217, 126, 0.48);
+  background: rgba(245, 217, 126, 0.1);
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.atmosphere-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.16rem, 3.2vw, 1.42rem);
+  line-height: 1.66;
+  margin: 0 auto;
+  max-width: 28ch;
+  color: var(--ivory-cream);
+}
+
+.palette-swatches {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.45rem;
+}
+
+.palette-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 217, 126, 0.78);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 720px) {
+  .atmosphere-split {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 2.4rem;
+  }
+}
+
+/* 12. Interactive "Shower Blessings" Flower Petal Button */
+.blessings-panel {
+  max-width: 38rem;
+  margin: 2rem auto 0;
+  padding: clamp(1.6rem, 4.5vw, 2.3rem) clamp(1.2rem, 4vw, 2rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(114, 13, 20, 0.84), rgba(54, 5, 11, 0.94));
+  border: 1px solid rgba(245, 217, 126, 0.52);
+  color: var(--ivory);
+  text-align: center;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+}
+
+.blessings-count {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--gold-light);
+  min-height: 1.4em;
+}
+
+.btn-pin-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Small polish for phone polaroid strip */
+@media (max-width: 480px) {
+  .memory-polaroid {
+    padding: 5px 5px 18px;
+  }
+  .memory-polaroid-label {
+    font-size: 0.88rem;
+  }
+}

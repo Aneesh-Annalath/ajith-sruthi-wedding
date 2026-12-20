@@ -1,0 +1,147 @@
+/* ==========================================================================
+   AJITH & SRUTHI — CINEMATIC ANIMATIONS & MOTION
+   Lightweight transform/opacity animations with reduced-motion respect.
+   ========================================================================== */
+
+@keyframes buttonShimmer {
+  0%, 58% {
+    left: -120%;
+  }
+  100% {
+    left: 165%;
+  }
+}
+
+@keyframes goldSweepRun {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes goldSweepBeam {
+  0% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+#gold-sweep.is-active {
+  animation: goldSweepRun 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#gold-sweep.is-active::before {
+  animation: goldSweepBeam 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes scrollLinePulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scaleY(0.85);
+    transform-origin: top;
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes haloPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.hero-radial-glow {
+  animation: haloPulse 7.5s ease-in-out infinite;
+}
+
+.opening-monogram {
+  animation: gentleFloat 5.6s ease-in-out infinite;
+}
+
+/* Scroll Reveal Transitions */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.12s; }
+.reveal-delay-2 { transition-delay: 0.24s; }
+.reveal-delay-3 { transition-delay: 0.36s; }
+
+/* Subtle Countdown Tick Pulse */
+@keyframes numberTick {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.countdown-value.is-ticking {
+  animation: numberTick 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Slow Lotus Spin when Music Plays */
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.music-player.is-playing .music-icon-ring {
+  animation: slowSpin 9s linear infinite;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
