@@ -52,7 +52,7 @@
   );
 
   /* Typography */
-  --font-calligraphy: "Great Vibes", "Pinyon Script", "Snell Roundhand", "Zapfino", cursive;
+  --font-calligraphy: "Alex Brush", "Cormorant Garamond", "Great Vibes", "Snell Roundhand", cursive;
   --font-display: "Cinzel Decorative", "Cinzel", "Trajan Pro", Georgia, serif;
   --font-serif: "Cormorant Garamond", "Playfair Display", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --font-body: "Lora", "Cormorant Garamond", Georgia, "Times New Roman", serif;

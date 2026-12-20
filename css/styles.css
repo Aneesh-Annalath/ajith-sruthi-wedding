@@ -583,9 +583,9 @@ button {
   font-family: var(--font-calligraphy);
   font-size: clamp(2.85rem, 11.5vw, 4.15rem);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.12;
   margin: 0.1rem 0 0.25rem;
-  padding: 0.1em 0.15em;
+  padding: 0.1em 0.3em;
   filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45));
 }
 
@@ -855,8 +855,8 @@ button {
   font-family: var(--font-calligraphy);
   font-size: clamp(3.6rem, 15vw, 6.2rem);
   font-weight: 400;
-  line-height: 1.02;
-  padding: 0.04em 0.18em;
+  line-height: 1.08;
+  padding: 0.08em 0.3em;
   filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
 }
 
@@ -1843,6 +1843,7 @@ img[src*="guruvayur-temple"] {
   font-family: var(--font-calligraphy);
   font-size: clamp(2.4rem, 9vw, 3.4rem);
   margin: 0.25rem 0 0.2rem;
+  padding: 0.06em 0.28em;
 }
 
 .footer-date {

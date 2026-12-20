@@ -309,7 +309,7 @@ window.WEDDING_CONFIG = {
       inkMuted: "#68433E",
     },
     fonts: {
-      calligraphy: "'Great Vibes', 'Pinyon Script', 'Snell Roundhand', 'Zapfino', cursive",
+      calligraphy: "'Alex Brush', 'Cormorant Garamond', 'Great Vibes', 'Snell Roundhand', cursive",
       display: "'Cinzel Decorative', 'Cinzel', 'Trajan Pro', Georgia, serif",
       serif: "'Cormorant Garamond', 'Playfair Display', 'Palatino Linotype', 'Book Antiqua', Georgia, serif",
       body: "'Lora', 'Cormorant Garamond', Georgia, 'Times New Roman', serif",
