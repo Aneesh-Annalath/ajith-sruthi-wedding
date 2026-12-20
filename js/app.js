@@ -455,20 +455,92 @@
     }
   }
 
+  function getDynamicInvitationUrl() {
+    if (window.location.protocol.startsWith("http")) {
+      return window.location.href.split("#")[0];
+    }
+    return cfg.sharing?.canonicalUrl || window.location.href;
+  }
+
+  function buildWhatsAppMessage(shareUrl) {
+    const sh = cfg.sharing || {};
+    const coupleNames = cfg.couple?.displayNames || "Ajith & Sruthi";
+    const hosts = cfg.hosts || {};
+    const rec = cfg.reception || {};
+    const th = cfg.thalikettu || {};
+    const inv = cfg.invitation || {};
+
+    const complimentsAddress = Array.isArray(sh.whatsappComplimentsAddress) && sh.whatsappComplimentsAddress.length
+      ? sh.whatsappComplimentsAddress
+      : hosts.addressLines || [];
+
+    const recDate = [rec.dayDisplay, rec.dateDisplay].filter(Boolean).join(", ");
+    const recTime = sh.whatsappReceptionTime || rec.timeRange || "";
+    const recVenue = sh.whatsappReceptionVenue || [rec.venueName, ...(rec.venueAddressLines || [])].filter(Boolean).join(", ");
+    const recMapsUrl = (rec.googleMapsUrl || "").trim();
+    const includeMaps = sh.whatsappIncludeMapsLink !== false && Boolean(recMapsUrl);
+
+    const thVenue = sh.whatsappThalikettuVenue || (th.venueName ? `At ${th.venueName}` : "");
+    const thMuhurtham = sh.whatsappThalikettuMuhurtham || th.timeRange || "";
+
+    const lines = [
+      "💍 *Wedding Invitation* 💍",
+      "",
+      `*${coupleNames}*`,
+      "",
+      "✨ *View Wedding Invitation Card & Details:*",
+      shareUrl,
+      "",
+      "💌 *With Best Compliments:*",
+      hosts.names || "",
+      ...complimentsAddress,
+      hosts.mobileDisplay ? `Mob: ${hosts.mobileDisplay}` : "",
+      "",
+      "💐 *Wedding Reception Invitation*",
+      "",
+      `📅 *Date:* ${recDate}`,
+      `⏰ *Time:* ${recTime}`,
+      `📍 *Venue:* ${recVenue}`,
+      ...(includeMaps ? [`🗺️ *Location Map:* ${recMapsUrl}`] : []),
+      "",
+      "💒 *Thalikettu Venue:*",
+      thVenue,
+      `🕔 *Muhurtham:* ${thMuhurtham}`,
+      "",
+      `❤️ *${inv.sharingHappinessLabel || "Sharing the Happiness"}*`,
+      inv.sharingHappinessNames || "",
+    ];
+
+    return lines.filter((line, idx, arr) => {
+      if (line !== "") return true;
+      return idx > 0 && arr[idx - 1] !== "";
+    }).join("\n");
+  }
+
+  function buildWhatsAppShareUrl(message) {
+    return `https://wa.me/?text=${encodeURIComponent(message)}`;
+  }
+
   function hydrateSharing() {
     const waBtn = $("share-whatsapp-btn");
+    const waLabel = $("share-whatsapp-label");
     const copyBtn = $("share-copy-btn");
     const calBtn = $("save-calendar-btn");
 
-    const shareUrl =
-      window.location.protocol.startsWith("http") && !window.location.hostname.includes("localhost")
-        ? window.location.href
-        : cfg.sharing?.canonicalUrl || window.location.href;
+    const shareUrl = getDynamicInvitationUrl();
+    const waMessage = buildWhatsAppMessage(shareUrl);
+    const waHref = buildWhatsAppShareUrl(waMessage);
 
     if (waBtn) {
-      const msg = `${cfg.sharing?.whatsappShareMessage || ""}\n\nOpen invitation: ${shareUrl}`;
-      waBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      waBtn.textContent = cfg.sharing?.shareButtonText || "Share via WhatsApp";
+      waBtn.href = waHref;
+      waBtn.dataset.shareUrl = shareUrl;
+      const btnText = cfg.sharing?.shareButtonText || "Share Wedding Invitation";
+      if (waLabel) {
+        waLabel.textContent = btnText;
+      } else {
+        waBtn.textContent = btnText;
+      }
+      waBtn.setAttribute("aria-label", `${btnText} on WhatsApp`);
     }
 
     if (copyBtn) {

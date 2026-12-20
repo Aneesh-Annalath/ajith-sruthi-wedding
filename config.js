@@ -329,9 +329,18 @@ window.WEDDING_CONFIG = {
       "With divine blessings, Mr. Unnikrishnan & Mrs. Sreeja cordially invite you and your family to the Marriage Reception of Ajith & Sruthi on Sunday, 31 January 2027 (1202 Makaram 17) at Sangeetha Shilpam Auditorium, Sreekrishnapuram.",
     canonicalUrl: "https://example.com/ajith-sruthi-wedding/",
     ogImage: "assets/og-preview.jpg",
-    shareButtonText: "Share via WhatsApp",
-    whatsappShareMessage:
-      "You are cordially invited to the Marriage Reception of Ajith & Sruthi on Sunday, 31 January 2027 (5:00 PM – 8:00 PM) at Sangeetha Shilpam Auditorium, SBT Junction, Sreekrishnapuram.",
+    shareButtonText: "Share Wedding Invitation",
+    // Editable WhatsApp invitation details (used by buildWhatsAppMessage in js/app.js)
+    whatsappComplimentsAddress: [
+      "Annalath House, Ambalimangalam",
+      "Sreekrishnapuram - 679513",
+    ],
+    whatsappReceptionTime: "5:00 PM to 8:00 PM",
+    whatsappReceptionVenue: "Sangeetha Shilpam Auditorium, SBT Junction, Sreekrishnapuram",
+    whatsappThalikettuVenue: "At Guruvayur Sree Krishna Temple",
+    whatsappThalikettuMuhurtham: "Between 5:00 AM and 6:00 AM",
+    whatsappIncludeMapsLink: true,
+    whatsappShareMessage: "",
   },
 
   /* -------------------------------------------------------------------------
