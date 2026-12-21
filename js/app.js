@@ -192,7 +192,12 @@
 
     // Couple Hero Reveal
     setText("hero-invocation", cfg.invitation?.invocation);
-    setText("hero-blessing", cfg.couple?.subtitle);
+    const heroBlessing = $("hero-blessing");
+    if (heroBlessing) {
+      const blessingText = (cfg.couple?.subtitle || "").trim();
+      heroBlessing.textContent = blessingText;
+      heroBlessing.hidden = !blessingText;
+    }
     setText("hero-groom", cfg.couple?.groomFirstName);
     setText("hero-connector", cfg.couple?.connectorWord);
     setText("hero-bride", cfg.couple?.brideFirstName);

@@ -20,8 +20,7 @@ window.WEDDING_CONFIG = {
     monogramLetters: ["A", "S"],
     monogramSeparator: "&",
     displayNames: "Ajith & Sruthi",
-    weddingHeadline: "Wedding Invitation",
-    subtitle: "With the blessings of Lord Guruvayurappan",
+    weddingHeadline: "Wedding Invitation"
   },
 
   /* -------------------------------------------------------------------------
@@ -70,7 +69,7 @@ window.WEDDING_CONFIG = {
     title: "Thalikettu Ceremony",
     kicker: "Auspicious Muhurtham",
     // Set the actual Thalikettu wedding date separately when confirmed (e.g., "31 January 2027")
-    dateDisplay: "Date to be announced separately",
+    dateDisplay: "31/1/2027",
     dayDisplay: "",
     muhurthamLabel: "Muhurtam",
     timeRange: "5:00 AM – 6:00 AM",
@@ -235,35 +234,7 @@ window.WEDDING_CONFIG = {
         title: "Together Always",
         subtitle: "Engagement Portrait",
         orientation: "portrait",
-      },
-      {
-        src: "assets/original-radha-krishna.jpg",
-        alt: "Original Radha-Krishna devotional artwork from the invitation card",
-        title: "Divine Blessings",
-        subtitle: "Original Invitation Artwork",
-        orientation: "portrait",
-      },
-      {
-        src: "assets/reception-stage.jpg",
-        alt: "Crimson velvet and ivory jasmine floral reception backdrop",
-        title: "Evening Reception Ambience",
-        subtitle: "Crimson, Ivory & Antique Gold",
-        orientation: "landscape",
-      },
-      {
-        src: "assets/ceremony-lamp.jpg",
-        alt: "Traditional Kerala brass Nilavilakku oil lamp with jasmine garlands and lotus flowers",
-        title: "Sacred Illumination",
-        subtitle: "Nilavilakku & Jasmine",
-        orientation: "portrait",
-      },
-      {
-        src: "assets/guruvayur-temple.jpg",
-        alt: "Guruvayur Sree Krishna Temple with the sacred deepasthambham",
-        title: "Guruvayur Sree Krishna Temple",
-        subtitle: "Sacred Thalikettu Venue",
-        orientation: "portrait",
-      },
+      }
     ],
   },
 

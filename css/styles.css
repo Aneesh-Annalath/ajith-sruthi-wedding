@@ -1716,6 +1716,14 @@ img[src*="guruvayur-temple"] {
   grid-auto-flow: dense;
 }
 
+.gallery-grid.is-count-3 .gallery-item:last-child {
+  grid-column: span 2;
+  aspect-ratio: 4 / 5;
+  max-width: 24rem;
+  width: 100%;
+  justify-self: center;
+}
+
 .gallery-item {
   position: relative;
   border: 1px solid rgba(243, 217, 152, 0.42);
@@ -1924,6 +1932,18 @@ img[src*="guruvayur-temple"] {
 
   .gallery-grid {
     grid-template-columns: repeat(4, 1fr);
+  }
+
+  .gallery-grid.is-count-3 {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 60rem;
+    margin: 0 auto;
+  }
+
+  .gallery-grid.is-count-3 .gallery-item:last-child {
+    grid-column: span 1;
+    aspect-ratio: 3 / 4;
+    max-width: none;
   }
 
   .gallery-item.is-landscape {

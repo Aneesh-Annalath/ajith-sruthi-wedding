@@ -24,6 +24,8 @@ window.WeddingGallery = (function () {
     const items = (config.assets && config.assets.gallery) || [];
     if (!items.length) return;
 
+    grid.classList.toggle("is-count-3", items.length === 3);
+
     grid.innerHTML = items
       .map((item, idx) => {
         const cls = item.orientation === "landscape" ? "is-landscape" : "is-portrait";
