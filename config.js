@@ -115,7 +115,7 @@ window.WEDDING_CONFIG = {
     roleLabel: "Parents of the Groom & Invitation Hosts",
     names: "Mr. Unnikrishnan & Mrs. Sreeja",
     addressLines: [
-      "Annalath House, Valambilimanagalam",
+      "Annalath House, Valambilimangalam",
       "Sreekrishnapuram – 679513",
     ],
     mobileDisplay: "9961259769",
